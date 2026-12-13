@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SmandelasCbt" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/apple_blue</item>
+        <item name="colorPrimaryDark">@color/obsidian_ink</item>
+        <item name="colorAccent">@color/apple_blue</item>
+        <item name="android:fontFamily">@font/app_sans</item>
+        <item name="fontFamily">@font/app_sans</item>
+        <item name="android:windowBackground">@color/canvas_bg</item>
+        <item name="android:statusBarColor">@color/canvas_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.SmandelasCbt.Splash" parent="Theme.SmandelasCbt">
+        <item name="android:windowBackground">@color/card_surface</item>
+        <item name="android:statusBarColor">@color/card_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

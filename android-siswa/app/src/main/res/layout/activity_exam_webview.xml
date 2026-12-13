@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootExamLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/card_surface"
+    android:filterTouchesWhenObscured="true"
+    android:orientation="vertical">
+
+    <!-- Apple Safari-Style Light Header Bar -->
+    <LinearLayout
+        android:id="@+id/layoutExamHeader"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@color/card_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@string/school_name"
+            android:src="@drawable/logo_sman18_crest" />
+
+        <TextView
+            android:id="@+id/tvExamTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/sf_medium"
+            android:maxLines="1"
+            android:text="@string/app_name"
+            android:textColor="@color/ink_primary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvExamTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_timer_pill"
+            android:fontFamily="@font/jetbrains_mono_medium"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="00:00"
+            android:textColor="@color/ink_primary"
+            android:textSize="12sp" />
+
+        <ImageButton
+            android:id="@+id/btnReloadExam"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Muat ulang"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_refresh" />
+
+        <TextView
+            android:id="@+id/btnExitExam"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_exit_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/sf_medium"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="@string/btn_exit_exam"
+            android:textColor="@color/apple_blue"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/hairline_border" />
+
+    <ProgressBar
+        android:id="@+id/progressWebLoad"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:indeterminate="false"
+        android:max="100"
+        android:progressTint="@color/apple_blue"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.smandelas.batam.cbt.security.SecureExamWebView
+            android:id="@+id/secureWebView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:filterTouchesWhenObscured="true"
+            android:visibility="invisible" />
+
+        <!-- Screen Pinning Gate -->
+        <LinearLayout
+            android:id="@+id/layoutPinGate"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/canvas_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_apple_gloss_modal"
+                android:elevation="0dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <FrameLayout
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_icon_tile">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_lock" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/sf_semibold"
+                    android:gravity="center"
+                    android:text="Kunci layar wajib aktif"
+                    android:textColor="@color/ink_primary"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/sf_regular"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Setujui dialog Sematkan Aplikasi dari Android agar soal dapat dibuka"
+                    android:textColor="@color/ink_secondary"
+                    android:textSize="14sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnActivatePin"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_apple_gloss_btn_blue"
+                    android:fontFamily="@font/sf_medium"
+                    android:stateListAnimator="@null"
+                    android:text="Aktifkan kunci layar"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnCancelPin"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_apple_gloss_btn_outlined"
+                    android:fontFamily="@font/sf_medium"
+                    android:stateListAnimator="@null"
+                    android:text="Kembali"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ink_primary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/btnOpenPinSettings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/sf_medium"
+                    android:gravity="center"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="Pengaturan sematkan aplikasi"
+                    android:textColor="@color/apple_blue"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Apple-Style Frosted Modal Alert for Warning 1-2 & Lock 3 -->
+        <FrameLayout
+            android:id="@+id/layoutWarningOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_warning_stage"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/layoutWarningSheet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_apple_gloss_modal"
+                android:elevation="0dp"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvWarningBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_amber"
+                        android:fontFamily="@font/sf_medium"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:text="Peringatan 1 dari 3"
+                        android:textColor="@color/warn_ink"
+                        android:textSize="12sp" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <ImageView
+                        android:id="@+id/ivWarningStatusIcon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_shield_alert" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvWarningTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/sf_semibold"
+                    android:text="Aktivitas di luar layar terdeteksi"
+                    android:textColor="@color/ink_primary"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tvWarningSpeech"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/sf_regular"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="@color/ink_secondary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvWarningReason"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_apple_input_field"
+                    android:fontFamily="@font/sf_medium"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp"
+                    android:textColor="@color/ink_primary"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etWarningUnlockCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_apple_input_field"
+                    android:fontFamily="@font/jetbrains_mono_medium"
+                    android:gravity="center"
+                    android:hint="Kode 6 digit pengawas"
+                    android:inputType="number"
+                    android:maxLength="6"
+                    android:singleLine="true"
+                    android:textColor="@color/ink_primary"
+                    android:textColorHint="@color/ink_muted"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnAcknowledgeWarning"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_apple_gloss_btn_amber"
+                    android:fontFamily="@font/sf_medium"
+                    android:stateListAnimator="@null"
+                    android:text="Tutup &amp; lanjut"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,19 @@
+{
+  "name": "smandelas-cbt",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-07",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "smandelas-cbt-db",
+      "database_id": "66b660ae-a567-4112-9291-727f3b0fe255"
+    }
+  ]
+}

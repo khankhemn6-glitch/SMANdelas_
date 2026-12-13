@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/card_surface"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <ImageView
+        android:id="@+id/ivSplashEmblem"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:contentDescription="@string/school_name"
+        android:src="@drawable/logo_sman18_crest" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="16dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/sf_semibold"
+        android:gravity="center"
+        android:text="@string/school_name"
+        android:textColor="@color/ink_primary"
+        android:textSize="22sp" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="4dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/sf_regular"
+        android:gravity="center"
+        android:text="Portal ujian"
+        android:textColor="@color/ink_muted"
+        android:textSize="14sp" />
+</LinearLayout>

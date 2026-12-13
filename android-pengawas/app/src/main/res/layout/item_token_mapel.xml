@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_apple_gloss_card"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvTokenMapel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/sf_semibold"
+        android:textColor="@color/ink_primary"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/tvTokenMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:fontFamily="@font/sf_regular"
+        android:textColor="@color/ink_secondary"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_pill_blue"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp">
+
+        <TextView
+            android:id="@+id/tvTokenCode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/jetbrains_mono_medium"
+            android:letterSpacing="0.08"
+            android:textColor="@color/apple_blue"
+            android:textSize="20sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCopyToken"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_apple_gloss_btn_outlined"
+            android:fontFamily="@font/sf_medium"
+            android:paddingHorizontal="14dp"
+            android:stateListAnimator="@null"
+            android:text="Salin"
+            android:textAllCaps="false"
+            android:textColor="@color/ink_primary"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,27 @@
+# Build & IDE caches
+.gradle/
+.kotlin/
+**/build/
+*.iml
+.idea/
+local.properties
+.DS_Store
+Thumbs.db
+
+# Keystores, signing secrets & environment files
+keystore/
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+.dev.vars
+
+# Release & binary artifacts
+*.apk
+*.aab
+
+# Cloudflare / Node
+node_modules/
+.wrangler/
+dist/
